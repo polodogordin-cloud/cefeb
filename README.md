@@ -1,1 +1,143 @@
-# cefeb
+# CEFEB Cursos Barreira — Polo CEICB
+
+Landing page institucional e de conversão do **CEFEB — Centro de Formação Especializado do Brasil**,
+polo de **Barreira (CE)**.
+
+Página única, estática, em HTML + CSS + JavaScript puro — sem build, sem dependências externas
+(fontes servidas localmente, zero requisições a CDNs).
+Desenvolvida **mobile-first** e testada para celular, tablet e desktop.
+
+## Como rodar
+
+```bash
+# qualquer servidor estático funciona
+python3 -m http.server 4173 --bind 0.0.0.0
+# depois abra http://localhost:4173
+```
+
+## Estrutura
+
+```
+index.html              página completa (cabeçalho, hero, cursos, vídeos, sobre,
+                        galeria, benefícios, FAQ, contato, rodapé)
+assets/css/styles.css   estilos + tokens de design (cores, tipografia, espaçamentos)
+assets/js/main.js       menu mobile, rolagem suave, FAQ acessível, formulário
+assets/fonts/           Plus Jakarta Sans + Inter (woff2, locais)
+assets/img/             logo oficial (nas cores originais, sem redesenho)
+assets/video/           coloque aqui os arquivos .mp4 dos vídeos dos cursos
+```
+
+## Identidade visual
+
+Cores extraídas da logo oficial:
+
+| Token         | Hex       | Uso                                  |
+| ------------- | --------- | ------------------------------------ |
+| `--navy-800`  | `#032157` | cor principal, títulos, seções escuras |
+| `--orange-500`| `#FEAE0C` | botões primários, destaques          |
+| `--orange-800`| `#96590A` | textos de apoio sobre fundo claro (AA) |
+| `--gray-50`   | `#F7F8FA` | áreas de respiro / seções de apoio   |
+
+> A logo **não foi redesenhada, recolorida ou distorcida** — apenas recortada do arquivo enviado.
+> O símbolo também é usado como favicon.
+
+## Conteúdo
+
+Todas as informações factuais do site vêm do perfil oficial
+[@cefebcursosbarreira](https://www.instagram.com/cefebcursosbarreira/):
+
+- cursos: Técnico em Enfermagem, Massoterapia, Cabeleireiro Profissional, Informática;
+- qualificações: Auxiliar de Creche (120h), Cuidador de Crianças Atípicas (200h),
+  Cuidador Infantil (120h), Monitor de Ônibus (120h), Auxiliar Administrativo (120h),
+  Atendente de Farmácia (120h), Técnicas de Vendas (80h);
+- endereço: Rua Félix Pereira, 1127 — Centro de Barreira (por trás da Igreja Matriz);
+- contato publicado pela escola: Instagram oficial e WhatsApp (85) 99272-3331.
+
+**Não foram inventados** preços, durações de cursos técnicos, horários, certificados,
+estatísticas, depoimentos, resultados ou promessas de emprego. Perguntas sem resposta
+confirmada usam o texto combinado: *“Fale com nossa equipe para consultar as informações atualizadas.”*
+
+## O que você precisa substituir
+
+Os espaços de mídia estão marcados no HTML com comentários. Nenhuma foto de outra
+instituição é usada: os blocos são placeholders identificados e prontos para receber mídia real.
+
+### 1. Fotos
+
+Procure por `photo-slot` no `index.html` e troque o bloco pela imagem:
+
+```html
+<!-- antes -->
+<div class="photo-slot photo-slot--hero" role="img" aria-label="...">
+  <span class="photo-slot-inner">...</span>
+</div>
+
+<!-- depois -->
+<img src="assets/img/hero.jpg" alt="Aula prática no CEFEB Barreira"
+     width="1200" height="1400" loading="eager" decoding="async">
+```
+
+Slots disponíveis: hero, 6 cartões de curso, sobre, 6 fotos da galeria.
+
+### 2. Vídeos
+
+Em `#videos`, troque o `.video-placeholder` por:
+
+```html
+<video class="video-el" controls playsinline preload="metadata"
+       poster="assets/img/video-1-poster.jpg" width="720" height="1280">
+  <source src="assets/video/video-1.mp4" type="video/mp4">
+  Seu navegador não suporta vídeo em HTML5.
+</video>
+```
+
+Os vídeos já são configurados para **não iniciar automaticamente** (`preload="metadata"`,
+sem `autoplay`), com controles nativos e `playsinline` para funcionar bem no celular.
+
+### 3. Formulário (integração opcional)
+
+O formulário **não simula envio**. Sem integração configurada, ele valida os campos e
+mostra um aviso orientando o contato pelo Instagram/WhatsApp oficial — sem armazenar nada.
+
+Para ativar, em `assets/js/main.js`:
+
+```js
+var FORM_CONFIG = {
+  formEndpoint: 'https://sua-api.exemplo.com/leads', // <- URL real
+  formMethod: 'POST',
+  menuBreakpoint: 760
+};
+```
+
+O POST envia JSON:
+
+```json
+{ "nome": "...", "telefone": "...", "curso": "...", "consentimento": true,
+  "origem": "https://...", "enviadoEm": "2026-12-09T12:00:00.000Z" }
+```
+
+Qualquer endpoint que responda `2xx` funciona (Supabase Edge Function, Vercel Function,
+Google Apps Script, n8n, Brevo/Mailchimp etc.).
+
+### 4. Adicionar/remover cursos
+
+Copie um `<article class="course-card">` inteiro em `#cursos` e ajuste
+título, texto, badge e `data-curso` (esse atributo pré-seleciona o curso no formulário).
+Lembre-se de atualizar também as opções do `<select id="curso">`.
+
+## Acessibilidade e performance
+
+- HTML semântico, um único `h1`, hierarquia de títulos correta;
+- link “Pular para o conteúdo”, foco visível e navegação por teclado no menu e no FAQ;
+- contraste mínimo AA nos textos (inclusive sobre o azul-marinho e o laranja);
+- `aria-expanded`/`aria-controls` no menu, `aria-invalid` + mensagens no formulário,
+  `role="status"` no retorno do envio;
+- respeito a `prefers-reduced-motion` (animações e rolagem suave desativadas);
+- imagens com `width`/`height` para evitar layout shift, lazy-loading no que está abaixo da dobra;
+- fontes locais com `preload` e `font-display: swap` — sem dependências externas.
+
+## Contato oficial
+
+- Instagram: [@cefebcursosbarreira](https://www.instagram.com/cefebcursosbarreira/)
+- WhatsApp: [(85) 99272-3331](https://wa.me/5585992723331)
+- Endereço: Rua Félix Pereira, 1127 — Centro, Barreira/CE (por trás da Igreja Matriz)
