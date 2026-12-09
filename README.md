@@ -64,6 +64,39 @@ Todas as informações factuais do site vêm do perfil oficial
 estatísticas, depoimentos, resultados ou promessas de emprego. Perguntas sem resposta
 confirmada usam o texto combinado: *“Fale com nossa equipe para consultar as informações atualizadas.”*
 
+## Como trocar as imagens (1 minuto)
+
+Todas as imagens ficam em `assets/img/` com **nomes fixos**. Para usar mídia real,
+substitua o arquivo mantendo o mesmo nome — não precisa mexer em código:
+
+| Arquivo                     | Onde aparece                 | Proporção sugerida |
+| --------------------------- | ---------------------------- | ------------------ |
+| `hero.jpg`                  | destaque inicial             | 4:5 (vertical)     |
+| `curso-enfermagem.jpg`      | cartão Técnico em Enfermagem | 16:10              |
+| `curso-massoterapia.jpg`    | cartão Massoterapia          | 16:10              |
+| `curso-cabeleireiro.jpg`    | cartão Cabeleireiro          | 16:10              |
+| `curso-informatica.jpg`     | cartão Informática           | 16:10              |
+| `curso-cuidador.jpg`        | cartão Cuidador de Crianças  | 16:10              |
+| `curso-administrativo.jpg`  | cartão Auxiliar Administrativo | 16:10            |
+| `sobre.jpg`                 | seção “Sobre o CEFEB”        | 4:3                |
+| `galeria-1.jpg` … `galeria-6.jpg` | galeria               | 1:1 (galeria-6 panorâmica) |
+
+Regras rápidas:
+
+- **mesmo nome de arquivo** = troca imediata em todos os lugares;
+- se mudar a extensão (ex.: `.png`), ajuste o `src` no `index.html` (procure por `media-img`);
+- ajuste sempre o `alt` descrevendo a foto real — importante para acessibilidade;
+- imagens grandes deixam a página lenta: exporte com ~1200 px no lado maior e qualidade 80–85%.
+
+Também é possível adicionar fotos **sem** substituir as existentes: copie um
+`<img class="media-img media-img--gallery" src="assets/img/galeria-3.jpg" alt="...">`
+na galeria e coloque um arquivo novo em `assets/img/`.
+
+> **Ilustrações atuais:** as imagens que estão no projeto foram criadas especialmente
+> para esta página (flat illustration nas cores da marca) e **não são fotos de outra
+> instituição**. A página avisa isso em texto, nos cursos e na galeria. Basta substituir
+> pelos arquivos reais quando estiverem disponíveis.
+
 ## O que você precisa substituir
 
 Os espaços de mídia estão marcados no HTML com comentários. Nenhuma foto de outra

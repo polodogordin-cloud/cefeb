@@ -583,6 +583,46 @@ body.nav-open { overflow: hidden; }
   color: #2a1a00;
 }
 
+/* ---------- Imagens de mídia (fáceis de trocar) ----------
+   Troque apenas o arquivo em assets/img mantendo o mesmo nome.
+   -------------------------------------------------------- */
+.media-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: var(--gray-100);
+}
+.media-img--hero {
+  aspect-ratio: 4 / 3.4;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 30px 60px -32px rgba(0, 0, 0, .65);
+}
+.media-img--card { aspect-ratio: 16 / 10; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.course-card:hover .media-img--card,
+.course-card:focus-within .media-img--card { transform: scale(1.035); }
+.course-media { overflow: hidden; }
+.media-img--about { aspect-ratio: 4 / 3.2; border-radius: var(--radius-lg); }
+.media-img--gallery {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  transition: transform .4s ease, filter .3s ease;
+}
+.media-img--gallery:hover { filter: saturate(1.06); }
+
+/* Nota de transparência sobre as ilustrações */
+.media-note {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  margin: .85rem 0 0;
+  font-size: .78rem;
+  line-height: 1.5;
+  color: var(--gray-600);
+}
+.media-note .icon { width: 1rem; height: 1rem; margin-top: .12rem; color: var(--orange-700); }
+.section--navy .media-note, .contact .media-note { color: rgba(255, 255, 255, .72); }
+
 /* ---------- Cursos ---------- */
 .cards-grid {
   display: grid;
@@ -1202,10 +1242,11 @@ a.contact-line:hover { background: rgba(255, 255, 255, .07); color: #fff; }
 }
 
 @media (min-width: 1000px) {
+  .media-img--hero { aspect-ratio: 4 / 3.7; }
   .cards-grid { grid-template-columns: repeat(3, 1fr); }
   .gallery { grid-template-columns: repeat(4, 1fr); gap: .85rem; }
-  .photo-slot--gallery:nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: 1; }
-  .photo-slot--gallery:nth-child(6) { grid-column: span 4; aspect-ratio: 4 / 1; }
+  :is(.photo-slot--gallery, .media-img--gallery):nth-child(1) { grid-column: span 2; grid-row: span 2; aspect-ratio: 1; }
+  :is(.photo-slot--gallery, .media-img--gallery):nth-child(6) { grid-column: span 4; aspect-ratio: 4 / 1; }
   .benefit-grid { grid-template-columns: repeat(4, 1fr); }
   .hero { padding-top: 4.5rem; }
   .photo-slot--hero { aspect-ratio: 4 / 3.7; }
