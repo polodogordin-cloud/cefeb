@@ -79,7 +79,8 @@ substitua o arquivo mantendo o mesmo nome — não precisa mexer em código:
 | `curso-cuidador.jpg`        | cartão Cuidador de Crianças  | 16:10              |
 | `curso-administrativo.jpg`  | cartão Auxiliar Administrativo | 16:10            |
 | `sobre.jpg`                 | seção “Sobre o CEFEB”        | 4:3                |
-| `galeria-1.jpg` … `galeria-6.jpg` | galeria               | 1:1 (galeria-6 panorâmica) |
+| `galeria-1.jpg` … `galeria-5.jpg` | galeria (5 primeiras)  | 1:1                |
+| `galeria-6.jpg`             | faixa larga no fim da galeria | 4:1 (panorâmica)   |
 
 Regras rápidas:
 
