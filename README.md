@@ -24,7 +24,7 @@ assets/css/styles.css   estilos + tokens de design (cores, tipografia, espaçame
 assets/js/main.js       menu mobile, rolagem suave, FAQ acessível, formulário
 assets/fonts/           Plus Jakarta Sans + Inter (woff2, locais)
 assets/img/             logo oficial em JPG (nas cores originais, sem redesenho) + favicon
-assets/video/           coloque aqui os arquivos .mp4 dos vídeos dos cursos
+assets/video/           vídeos dos cursos (video-1.mp4 … video-3.mp4)
 ```
 
 ## Identidade visual
@@ -120,20 +120,30 @@ Procure por `photo-slot` no `index.html` e troque o bloco pela imagem:
 
 Slots disponíveis: hero, 6 cartões de curso, sobre, 6 fotos da galeria.
 
-### 2. Vídeos
+### 2. Vídeos (mesma lógica das fotos)
 
-Em `#videos`, troque o `.video-placeholder` por:
+Três vídeos já estão publicados em `assets/video/`. Para trocar por gravações reais,
+**substitua os arquivos mantendo os nomes**:
 
-```html
-<video class="video-el" controls playsinline preload="metadata"
-       poster="assets/img/video-1-poster.jpg" width="720" height="1280">
-  <source src="assets/video/video-1.mp4" type="video/mp4">
-  Seu navegador não suporta vídeo em HTML5.
-</video>
-```
+| Arquivo | Cartão | Poster (imagem do play) |
+| ------- | ------ | ----------------------- |
+| `assets/video/video-1.mp4` | Aula de Enfermagem | `assets/img/video-1-poster.jpg` |
+| `assets/video/video-2.mp4` | Prática de Massoterapia | `assets/img/video-2-poster.jpg` |
+| `assets/video/video-3.mp4` | Rotina e estrutura | `assets/img/video-3-poster.jpg` |
 
-Os vídeos já são configurados para **não iniciar automaticamente** (`preload="metadata"`,
-sem `autoplay`), com controles nativos e `playsinline` para funcionar bem no celular.
+Recomendações para os arquivos reais:
+
+- **MP4 com H.264 + AAC**, proporção **4:5** (vertical, como os Reels) ou 9:16;
+- até ~20 MB e 30–60 s — acima disso o celular demora para começar;
+- o poster deve ter a mesma proporção do vídeo (720×900 funciona bem).
+
+O `<video>` já vem com `controls`, `playsinline` e `preload="metadata"`, **sem `autoplay`**.
+O script pausa os outros vídeos quando um começa e mostra um aviso com link do Instagram
+se o arquivo falhar ao carregar.
+
+> **Vídeos atuais:** são demonstrações curtas (8 s, sem áudio) geradas a partir das
+> ilustrações do site — um leve movimento de zoom. Não são gravações do CEFEB e a página
+> avisa isso em texto.
 
 ### 3. Formulário (integração opcional)
 

@@ -171,6 +171,27 @@
     });
   }
 
+  /* ---------------- Vídeos: um por vez ---------------- */
+  var videos = Array.prototype.slice.call(document.querySelectorAll('.video-el'));
+
+  videos.forEach(function (video) {
+    video.addEventListener('play', function () {
+      videos.forEach(function (other) {
+        if (other !== video && !other.paused) other.pause();
+      });
+    });
+    /* erro de carregamento: avisa no próprio cartão, sem quebrar o layout */
+    video.addEventListener('error', function () {
+      var card = video.closest('.video-card');
+      if (!card || card.querySelector('.video-erro')) return;
+      var msg = document.createElement('p');
+      msg.className = 'video-erro';
+      msg.innerHTML = 'Não foi possível carregar este vídeo. ' +
+        '<a href="https://www.instagram.com/cefebcursosbarreira/" target="_blank" rel="noopener">Veja no Instagram</a>.';
+      card.appendChild(msg);
+    });
+  });
+
   /* ---------------- Formulário ---------------- */
   if (!form) return;
 

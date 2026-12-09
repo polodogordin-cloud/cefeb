@@ -346,32 +346,33 @@
         <p class="eyebrow">Na prática</p>
         <h2>Veja os cursos na prática</h2>
         <p class="section-lead">
-          Aulas, atividades e a rotina do polo em vídeo. Os arquivos abaixo são espaços reservados:
-          publique aqui os vídeos reais do perfil oficial ou materiais enviados pela escola.
+          Aulas, atividades e a rotina do polo em vídeo. Toque no play para assistir —
+          nada começa sozinho e o som só liga quando você quiser.
+        </p>
+        <p class="media-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+          <span>Vídeos demonstrativos criados a partir das ilustrações desta página. Serão substituídos por gravações reais das aulas.</span>
         </p>
       </header>
 
       <div class="video-grid">
 
         <!-- ============================================================
-             VÍDEO — quando tiver o arquivo, substitua o bloco .video-frame
-             por este código (e apague a div .video-placeholder):
-
-             <video class="video-el" controls playsinline preload="metadata"
-                    poster="assets/img/video-1-poster.jpg" width="720" height="1280">
-               <source src="assets/video/aula-enfermagem.mp4" type="video/mp4">
-               Seu navegador não suporta vídeo em HTML5.
-             </video>
+             VÍDEOS
+             Para usar os vídeos reais, substitua os arquivos mantendo os
+             nomes (assets/video/video-1.mp4 … video-3.mp4) ou troque o
+             "src" abaixo. O poster é a imagem que aparece antes do play:
+             assets/img/video-1-poster.jpg … video-3-poster.jpg
+             Mantenha controls e playsinline (funciona bem no celular) e
+             NÃO adicione autoplay.
              ============================================================ -->
+
         <figure class="video-card">
-          <div class="video-frame">
-            <div class="video-placeholder">
-              <span class="video-play" aria-hidden="true"><svg class="icon"><use href="#i-play"></use></svg></span>
-              <strong>Vídeo 1</strong>
-              <small>Aula do curso Técnico em Enfermagem</small>
-              <code>assets/video/video-1.mp4</code>
-            </div>
-          </div>
+          <video class="video-el" controls playsinline preload="metadata"
+                 poster="assets/img/video-1-poster.jpg" width="720" height="900">
+            <source src="assets/video/video-1.mp4" type="video/mp4">
+            Aula do curso Técnico em Enfermagem — seu navegador não suporta vídeo em HTML5.
+          </video>
           <figcaption>
             <span class="video-label">Curso técnico</span>
             <p>Aulas e atividades práticas da turma de Enfermagem.</p>
@@ -379,14 +380,11 @@
         </figure>
 
         <figure class="video-card">
-          <div class="video-frame">
-            <div class="video-placeholder">
-              <span class="video-play" aria-hidden="true"><svg class="icon"><use href="#i-play"></use></svg></span>
-              <strong>Vídeo 2</strong>
-              <small>Prática do curso de Massoterapia</small>
-              <code>assets/video/video-2.mp4</code>
-            </div>
-          </div>
+          <video class="video-el" controls playsinline preload="metadata"
+                 poster="assets/img/video-2-poster.jpg" width="720" height="900">
+            <source src="assets/video/video-2.mp4" type="video/mp4">
+            Prática do curso de Massoterapia — seu navegador não suporta vídeo em HTML5.
+          </video>
           <figcaption>
             <span class="video-label">Formação</span>
             <p>Demonstração de técnicas e práticas de massoterapia.</p>
@@ -394,14 +392,11 @@
         </figure>
 
         <figure class="video-card">
-          <div class="video-frame">
-            <div class="video-placeholder">
-              <span class="video-play" aria-hidden="true"><svg class="icon"><use href="#i-play"></use></svg></span>
-              <strong>Vídeo 3</strong>
-              <small>Rotina e estrutura do polo</small>
-              <code>assets/video/video-3.mp4</code>
-            </div>
-          </div>
+          <video class="video-el" controls playsinline preload="metadata"
+                 poster="assets/img/video-3-poster.jpg" width="720" height="900">
+            <source src="assets/video/video-3.mp4" type="video/mp4">
+            Rotina e estrutura do polo — seu navegador não suporta vídeo em HTML5.
+          </video>
           <figcaption>
             <span class="video-label">Estrutura</span>
             <p>Um pouco da rotina, dos espaços e da equipe do polo.</p>
@@ -415,7 +410,7 @@
           <svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg>
           Ver Reels no Instagram
         </a>
-        <p class="video-note">Vídeos não iniciam automaticamente e têm controles de reprodução.</p>
+        <p class="video-note">Vídeos curtos, sem áudio e sem reprodução automática. Use os controles para assistir.</p>
       </div>
     </div>
   </section>
