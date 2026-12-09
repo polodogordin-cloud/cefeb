@@ -23,7 +23,7 @@ index.html              página completa (cabeçalho, hero, cursos, vídeos, sob
 assets/css/styles.css   estilos + tokens de design (cores, tipografia, espaçamentos)
 assets/js/main.js       menu mobile, rolagem suave, FAQ acessível, formulário
 assets/fonts/           Plus Jakarta Sans + Inter (woff2, locais)
-assets/img/             logo oficial (nas cores originais, sem redesenho)
+assets/img/             logo oficial em JPG (nas cores originais, sem redesenho) + favicon
 assets/video/           coloque aqui os arquivos .mp4 dos vídeos dos cursos
 ```
 
@@ -38,8 +38,15 @@ Cores extraídas da logo oficial:
 | `--orange-800`| `#96590A` | textos de apoio sobre fundo claro (AA) |
 | `--gray-50`   | `#F7F8FA` | áreas de respiro / seções de apoio   |
 
-> A logo **não foi redesenhada, recolorida ou distorcida** — apenas recortada do arquivo enviado.
-> O símbolo também é usado como favicon.
+> A logo **não foi redesenhada, recolorida ou distorcida** — apenas recortada do arquivo enviado
+> e convertida para JPG (`logo-cefeb.jpg`, usada no cabeçalho e no rodapé) para carregar mais rápido.
+> O símbolo é usado como favicon (`favicon.png`). O PNG original fica em `assets/img/logo-cefeb.png`.
+
+## Sobre os espaços de foto
+
+O site **não usa fotos de outras instituições**. Onde ainda não há mídia real, existe um bloco
+`.photo-slot` com fundo azul-claro, ícone e a etiqueta “Espaço para foto” — proposital e visível,
+para nunca parecer imagem quebrada. Basta trocar o bloco pela `<img>` (instruções abaixo).
 
 ## Conteúdo
 

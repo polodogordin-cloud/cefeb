@@ -487,16 +487,17 @@ body.nav-open { overflow: hidden; }
 .hero-marquee-track span[aria-hidden] { color: var(--orange-500); }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
-/* ---------- Placeholders de imagem ---------- */
+/* ---------- Espaços para foto (placeholders) ---------- */
 .photo-slot {
   position: relative;
   display: grid;
   place-items: center;
   overflow: hidden;
   background:
-    linear-gradient(135deg, var(--gray-100) 0%, #fbfbfd 55%, var(--gray-100) 100%);
-  border: 1px dashed var(--gray-300);
-  color: var(--gray-600);
+    radial-gradient(circle at 22% 18%, rgba(254, 174, 12, .16), transparent 52%),
+    linear-gradient(145deg, #eaf0fa 0%, #f6f8fc 46%, #dfe7f5 100%);
+  border: 2px dashed rgba(18, 58, 131, .28);
+  color: var(--navy-700);
   text-align: center;
 }
 .photo-slot::after {
@@ -504,38 +505,83 @@ body.nav-open { overflow: hidden; }
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(45deg, rgba(3, 33, 87, .035) 25%, transparent 25%, transparent 75%, rgba(3, 33, 87, .035) 75%),
-    linear-gradient(45deg, rgba(3, 33, 87, .035) 25%, transparent 25%, transparent 75%, rgba(3, 33, 87, .035) 75%);
-  background-size: 16px 16px;
-  background-position: 0 0, 8px 8px;
+    linear-gradient(45deg, rgba(3, 33, 87, .055) 25%, transparent 25%, transparent 75%, rgba(3, 33, 87, .055) 75%),
+    linear-gradient(45deg, rgba(3, 33, 87, .055) 25%, transparent 25%, transparent 75%, rgba(3, 33, 87, .055) 75%);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
   pointer-events: none;
 }
-.photo-slot--hero {
-  background: linear-gradient(150deg, #12306b, #051f4f);
-  border: 1px dashed rgba(255, 255, 255, .28);
-  color: rgba(255, 255, 255, .72);
-}
-.photo-slot--hero::after { opacity: .5; background-image:
-  linear-gradient(45deg, rgba(255,255,255,.05) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.05) 75%),
-  linear-gradient(45deg, rgba(255,255,255,.05) 25%, transparent 25%, transparent 75%, rgba(255,255,255,.05) 75%);
+/* Etiqueta "espaço para foto" — deixa claro que o espaço é reservado, não quebrado */
+.photo-slot::before {
+  content: "Espaço para foto";
+  position: absolute;
+  z-index: 2;
+  top: .6rem;
+  left: .6rem;
+  padding: .24rem .55rem;
+  border-radius: 6px;
+  background: var(--navy-800);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  opacity: .82;
 }
 .photo-slot-inner {
   position: relative;
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: .4rem;
+  gap: .5rem;
   padding: 1.25rem;
   max-width: 22rem;
 }
+.photo-slot-inner .icon-lg,
+.photo-slot-inner > .icon:first-child {
+  box-sizing: content-box;
+  padding: .7rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--orange-700);
+  box-shadow: 0 4px 14px -6px rgba(3, 33, 87, .45);
+}
 .photo-slot-inner strong {
   font-family: var(--font-display);
-  font-size: .92rem;
+  font-size: .95rem;
+  font-weight: 800;
   letter-spacing: -.01em;
+  color: var(--navy-800);
 }
-.photo-slot-inner small { font-size: .8rem; line-height: 1.45; }
-.photo-slot--hero .photo-slot-inner strong { color: #fff; font-size: 1rem; }
-.photo-slot--hero .photo-slot-inner .icon-lg { color: var(--orange-500); }
+.photo-slot-inner small {
+  font-size: .8rem;
+  line-height: 1.45;
+  color: var(--navy-700);
+  opacity: .85;
+}
+
+/* Hero: versão sobre fundo escuro */
+.photo-slot--hero {
+  background:
+    radial-gradient(circle at 26% 22%, rgba(254, 174, 12, .22), transparent 55%),
+    linear-gradient(150deg, #16367a, #04204f);
+  border: 2px dashed rgba(255, 255, 255, .3);
+  color: #fff;
+}
+.photo-slot--hero::after {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, .05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, .05) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, .05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, .05) 75%);
+}
+.photo-slot--hero::before { background: var(--orange-500); color: #2a1a00; opacity: 1; }
+.photo-slot--hero .photo-slot-inner strong { color: #fff; font-size: 1.02rem; }
+.photo-slot--hero .photo-slot-inner small { color: rgba(255, 255, 255, .82); opacity: 1; }
+.photo-slot--hero .photo-slot-inner .icon-lg,
+.photo-slot--hero .photo-slot-inner > .icon:first-child {
+  background: var(--orange-500);
+  color: #2a1a00;
+}
 
 /* ---------- Cursos ---------- */
 .cards-grid {
@@ -559,8 +605,7 @@ body.nav-open { overflow: hidden; }
   box-shadow: var(--shadow);
 }
 .course-media { position: relative; }
-.photo-slot--card { aspect-ratio: 16 / 10; border: 0; border-bottom: 1px dashed var(--gray-300); border-radius: 0; }
-.photo-slot--card::after { display: none; }
+.photo-slot--card { aspect-ratio: 16 / 10; border: 0; border-bottom: 2px dashed rgba(18, 58, 131, .2); border-radius: 0; }
 .course-badge {
   position: absolute;
   left: .85rem;
@@ -758,10 +803,16 @@ body.nav-open { overflow: hidden; }
   margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
 }
 .photo-slot--gallery { aspect-ratio: 1; border-radius: var(--radius); }
-.photo-slot--gallery::after { display: none; }
-.photo-slot--gallery .photo-slot-inner { padding: .75rem; gap: .3rem; color: var(--gray-600); }
-.photo-slot--gallery .photo-slot-inner .icon { width: 1.4rem; height: 1.4rem; }
-.photo-slot--gallery .photo-slot-inner small { font-size: .74rem; font-weight: 600; }
+.photo-slot--gallery::before { font-size: .55rem; padding: .18rem .4rem; top: .45rem; left: .45rem; }
+.photo-slot--gallery .photo-slot-inner { padding: .6rem; gap: .3rem; }
+.photo-slot--gallery .photo-slot-inner .icon { width: 1.15rem; height: 1.15rem; padding: .4rem; }
+.photo-slot--gallery .photo-slot-inner small {
+  font-size: .72rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--navy-800);
+  opacity: 1;
+}
 
 /* ---------- Benefícios ---------- */
 .benefit-grid {
